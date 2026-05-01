@@ -1,0 +1,50 @@
+﻿<Window x:Class="OOTP_Lab2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:OOTP_Lab2"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Toolbar -->
+        <ToolBar Grid.Row="0" Height="40">
+            <Button x:Name="NewShapeButton" Click="NewShapeButton_Click" Margin="5">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="➕ " FontSize="16"/>
+                    <TextBlock Text="New Shape" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+            <Separator/>
+            <Button x:Name="ClearButton" Click="ClearButton_Click" Margin="5">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="🗑️ " FontSize="16"/>
+                    <TextBlock Text="Clear All" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+            <Separator/>
+            <TextBlock Text="Shapes: " VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <TextBlock x:Name="ShapeCountText" VerticalAlignment="Center" Margin="5,0"/>
+        </ToolBar>
+
+        <!-- Drawing Canvas -->
+        <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="1" Margin="10">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <Canvas x:Name="DrawingCanvas" Background="White" Width="2000" Height="1500"/>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Status Bar -->
+        <StatusBar Grid.Row="2">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" Text="Ready"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
